@@ -1,0 +1,19 @@
+# Evaluates a checkpoint in its simulator:  bfp-eval checkpoint=runs/push_cube_d1_image_bfp_s0/step_300000.safetensors
+defaults:
+  - _self_
+  - override hydra/job_logging: stdout
+
+checkpoint: ???
+splits: [in_dist, ood]
+num_episodes: null      # per split. null: all, 100 in the paper
+seed: null              # null: that of the training
+device: cuda
+output: null            # null: next to the checkpoint, <checkpoint>.json
+visualize: 0            # N: film the first N episodes of each split (<output>_rollouts.gif), and draw a map of the
+                        # goals that were solved (<output>_goals.png)
+overrides: {}           # changes to the config of the run, for example  +overrides.evaluation.exec_horizon=4
+                        # possible for evaluation, anchors, policy, data and task.environment
+
+hydra:
+  run: {dir: .}
+  output_subdir: null

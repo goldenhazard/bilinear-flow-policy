@@ -1,0 +1,6 @@
+# @package _global_
+# CTA: a hierarchy of policies on a learned temporal distance. For its own image network, see cta_image.
+policy: {_target_: bfp.baselines.cta.CTAPolicy}
+sampler: {_target_: bfp.baselines.cta.HindsightSampler}
+training: {num_steps: 300000, batch_size: 256, lr: 3.0e-4, average: false}
+normalization: {action: minmax}

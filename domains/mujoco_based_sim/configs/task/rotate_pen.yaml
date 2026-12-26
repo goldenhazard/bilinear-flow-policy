@@ -1,0 +1,17 @@
+# @package _global_
+# Adroit: turn a pen in the hand to a goal orientation. The task has no phases.
+task:
+  name: rotate_pen
+  environment: {_target_: domains.mujoco_based_sim.tasks.RotatePen}
+  low_dim: [proprio, object, goal]
+  cameras: [fixed]
+  crop: false
+  phases:
+    state: null
+    image: null
+  demos_per_query: 1  # without phases, all candidates come from one demonstration
+  frames_per_demo: 16
+  backbone: mlp
+  num_steps: 300000
+action_horizon: 1
+data: {val_share: 0.05}

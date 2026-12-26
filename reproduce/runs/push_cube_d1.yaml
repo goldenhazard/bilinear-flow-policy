@@ -1,0 +1,426 @@
+# Runs on this task:  bfp-train task=push_cube_d1 seed=<seed> <config> <extra>
+# in_dist and ood: success rate in percent and mean return, the stored result.
+# episodes: the paper used only the first ones of the test episodes. Otherwise, all of them.
+# step: the paper has the result of the checkpoint at this step of the training. Otherwise, of the last one.
+# flow_error: median over the steps of the held-out demonstrations, times 1000.
+# policy: only the test is different, the policies are those of another setting. test: what changes in the config.
+
+image/bfp:
+  config: 'obs=image method=bfp'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269750", in_dist: [99, 772.2], ood: [78, 586.3]}
+    1: {extra: "anchors.scorer_seed=269751", in_dist: [99, 771.1], ood: [77, 579.6]}
+    2: {extra: "anchors.scorer_seed=269752", in_dist: [100, 776.5], ood: [68, 516.1]}
+
+image/bfp_j1:
+  config: 'obs=image method=bfp anchors.demos_per_query=1 anchors.frames_per_demo=16'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269750", in_dist: [100, 776.7], ood: [66, 499.6]}
+    1: {extra: "anchors.scorer_seed=269751", in_dist: [98, 763.2], ood: [53, 408.5]}
+    2: {extra: "anchors.scorer_seed=269752", in_dist: [98, 764.1], ood: [62, 477.5]}
+
+image/bfp_j1_no_phases:
+  config: 'obs=image method=bfp phases=none anchors.demos_per_query=1 anchors.frames_per_demo=16'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269750", in_dist: [99, 771.3], ood: [84, 648.4]}
+    1: {extra: "anchors.scorer_seed=269751", in_dist: [97, 758.8], ood: [84, 641.8]}
+    2: {extra: "anchors.scorer_seed=269752", in_dist: [100, 776.2], ood: [81, 625.6]}
+
+image/bfp_r128:
+  config: 'obs=image method=bfp policy.rank=128'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269750", in_dist: [100, 774.6], ood: [75, 559.5]}
+    1: {extra: "anchors.scorer_seed=269751", in_dist: [99, 771.6], ood: [74, 560.5]}
+    2: {extra: "anchors.scorer_seed=269752", in_dist: [99, 770.5], ood: [74, 561.7]}
+
+image/bfp_r128_car:
+  config: 'obs=image method=bfp policy.rank=128 phases=car'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269750", in_dist: [99, 770.8], ood: [83, 620.2]}
+    1: {extra: "anchors.scorer_seed=269751", in_dist: [98, 763.9], ood: [81, 610.9]}
+    2: {extra: "anchors.scorer_seed=269752", in_dist: [98, 764.4], ood: [73, 556.3]}
+
+image/bfp_r128_j1:
+  config: 'obs=image method=bfp policy.rank=128 anchors.demos_per_query=1 anchors.frames_per_demo=16'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269750", in_dist: [100, 777.2], ood: [70, 525.1]}
+    1: {extra: "anchors.scorer_seed=269751", in_dist: [97, 756.9], ood: [57, 440.1]}
+    2: {extra: "anchors.scorer_seed=269752", in_dist: [99, 769.6], ood: [60, 457]}
+
+image/bfp_r128_sarm:
+  config: 'obs=image method=bfp policy.rank=128 phases=sarm'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269750", in_dist: [99, 772], ood: [72, 545.8]}
+    1: {extra: "anchors.scorer_seed=269751", in_dist: [100, 778], ood: [79, 599]}
+    2: {extra: "anchors.scorer_seed=269752", in_dist: [99, 772.5], ood: [75, 562.9]}
+
+image/bfp_r512:
+  config: 'obs=image method=bfp policy.rank=512'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269750", in_dist: [99, 772.3], ood: [75, 565.8]}
+    1: {extra: "anchors.scorer_seed=269751", in_dist: [100, 776.8], ood: [67, 513.8]}
+    2: {extra: "anchors.scorer_seed=269752", in_dist: [99, 771], ood: [71, 538.7]}
+
+image/bfp_r512_j1:
+  config: 'obs=image method=bfp policy.rank=512 anchors.demos_per_query=1 anchors.frames_per_demo=16'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269750", in_dist: [99, 770.5], ood: [64, 485.8]}
+    1: {extra: "anchors.scorer_seed=269751", in_dist: [98, 763.6], ood: [62, 469]}
+    2: {extra: "anchors.scorer_seed=269752", in_dist: [100, 776.6], ood: [68, 522]}
+
+image/bfp_sync_r128:
+  config: 'obs=image method=bfp anchors=sync policy.rank=128'
+  seeds:
+    0: {in_dist: [97, 754.3], ood: [50, 385.7]}
+    1: {in_dist: [94, 732.1], ood: [51, 396.7]}
+    2: {in_dist: [95, 744.9], ood: [59, 446.6]}
+
+image/bfp_uniform:
+  config: 'obs=image method=bfp anchors=uniform'
+  seeds:
+    0: {in_dist: [96, 747.4], ood: [78, 590.4]}
+    1: {in_dist: [93, 729.4], ood: [82, 629.3]}
+    2: {in_dist: [92, 720.6], ood: [92, 692.4]}
+
+image/bfp_uniform_r128:
+  config: 'obs=image method=bfp anchors=uniform policy.rank=128'
+  seeds:
+    0: {in_dist: [96, 749.3], ood: [85, 649.5]}
+    1: {in_dist: [93, 728.9], ood: [77, 592.3]}
+    2: {in_dist: [91, 715.8], ood: [87, 669.3]}
+
+image/bt:
+  config: 'obs=image method=bt'
+  seeds:
+    0: {in_dist: [99, 768.5], ood: [51, 413.8]}
+    1: {in_dist: [99, 772.1], ood: [56, 434.3]}
+    2: {in_dist: [99, 769.9], ood: [47, 365.6]}
+
+image/bt_r32:
+  config: 'obs=image method=bt policy.rank=32'
+  seeds:
+    0: {in_dist: [94, 736.5], ood: [59, 457]}
+    1: {in_dist: [95, 739.8], ood: [59, 458.5]}
+    2: {in_dist: [91, 711.1], ood: [57, 448.4]}
+
+image/cta:
+  config: 'obs=image method=cta obs.low_dim=[proprio] encoder.image_model.crop=false data.val_share=0.1'
+  test: {task: {environment: {demo_goals: true}}}
+  seeds:
+    0: {in_dist: [91, 736.8], ood: [13, 203.5]}
+
+image/cta_image:
+  config: 'obs=image method=cta_image'
+  test: {task: {environment: {demo_goals: true}}}
+  seeds:
+    0: {in_dist: [81, 655], ood: [7, 163.1]}
+    1: {in_dist: [89, 724.5], ood: [19, 259.3]}
+    2: {in_dist: [85, 670.6], ood: [7, 178.7]}
+
+image/cta_image_val10:
+  config: 'obs=image method=cta_image data.val_share=0.1'
+  test: {task: {environment: {demo_goals: true}}}
+  seeds:
+    0: {in_dist: [87, 703.5], ood: [6, 150.1]}
+
+image/darp:
+  config: 'obs=image method=darp encoder.image_model.crop=false normalization.action=minmax'
+  seeds:
+    0: {in_dist: [98, 763.7], ood: [24, 190.7]}
+    1: {in_dist: [97, 756.4], ood: [22, 174.7]}
+    2: {in_dist: [97, 757.8], ood: [24, 192.6]}
+
+image/equidp:
+  config: 'obs=image method=equidp'
+  seeds:
+    0: {in_dist: [100, 781.1], ood: [60, 454.6]}
+    1: {in_dist: [100, 781.3], ood: [65, 490.8]}
+    2: {in_dist: [100, 781.1], ood: [51, 391.8]}
+
+image/equidp_topview:
+  config: 'obs=image method=equidp policy.image_key=topview'
+  seeds:
+    0: {in_dist: [95, 745.6], ood: [78, 590.9]}
+    1: {in_dist: [90, 711.1], ood: [78, 580.9]}
+    2: {in_dist: [99, 774.2], ood: [84, 624.4]}
+
+image/flow:
+  config: 'obs=image method=flow encoder.image_model.crop=false training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {in_dist: [93, 721.8], ood: [36, 283.3]}
+    1: {in_dist: [94, 729.7], ood: [33, 262]}
+    2: {in_dist: [95, 739.4], ood: [34, 271.6]}
+
+image/flow_chunks:
+  config: 'obs=image method=flow action_horizon=16 encoder.image_model.crop=false ++policy.predict=clean ++policy.hidden_depth=3 training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {in_dist: [93, 712], ood: [43, 330.8]}
+    1: {in_dist: [89, 688.7], ood: [34, 370.3]}
+    2: {in_dist: [87, 672.2], ood: [43, 394.8]}
+
+image/flow_dino:
+  config: 'obs=image method=flow encoder=dino training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {in_dist: [94, 734.7], ood: [39, 317.7]}
+    1: {in_dist: [96, 746.3], ood: [42, 324.4]}
+    2: {in_dist: [93, 730.3], ood: [51, 396.6]}
+
+image/flow_n100:
+  config: 'obs=image method=flow encoder.image_model.crop=false training.num_steps=120000 training.lr=0.001 normalization.action=minmax data.num_demos=100 data.val_share=0.1'
+  seeds:
+    0: {episodes: 50, ood: [24, 188.7]}
+    1: {episodes: 50, ood: [24, 177.8]}
+    2: {episodes: 50, ood: [26, 205.7]}
+
+image/flow_n150:
+  config: 'obs=image method=flow encoder.image_model.crop=false training.num_steps=240000 training.lr=0.001 normalization.action=minmax data.num_demos=150 data.val_share=0.1'
+  seeds:
+    0: {episodes: 50, ood: [38, 289.9]}
+    1: {episodes: 50, ood: [46, 351.1]}
+    2: {episodes: 50, ood: [16, 131.5]}
+
+image/flow_n200:
+  config: 'obs=image method=flow encoder.image_model.crop=false training.lr=0.001 normalization.action=minmax data.num_demos=200 data.val_share=0.1'
+  seeds:
+    0: {episodes: 50, ood: [48, 371.7]}
+    1: {episodes: 50, ood: [28, 223.1]}
+    2: {episodes: 50, ood: [26, 200.1]}
+
+image/flow_n25:
+  config: 'obs=image method=flow encoder.image_model.crop=false training.num_steps=60000 training.lr=0.001 normalization.action=minmax data.num_demos=25 data.val_share=0.1'
+  seeds:
+    0: {episodes: 50, ood: [14, 110.7]}
+    1: {episodes: 50, ood: [20, 156.6]}
+    2: {episodes: 50, ood: [12, 102]}
+
+image/flow_n50:
+  config: 'obs=image method=flow encoder.image_model.crop=false training.num_steps=60000 training.lr=0.001 normalization.action=minmax data.num_demos=50 data.val_share=0.1'
+  seeds:
+    0: {episodes: 50, ood: [22, 167]}
+    1: {episodes: 50, ood: [20, 155.7]}
+    2: {episodes: 50, ood: [18, 139.7]}
+
+image/flow_scratch:
+  config: 'obs=image method=flow encoder=resnet34 training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {in_dist: [100, 781.2], ood: [22, 205.6]}
+    1: {in_dist: [100, 783.7], ood: [37, 294.5]}
+    2: {in_dist: [98, 761.1], ood: [71, 548.1]}
+
+image/flow_transformer:
+  config: 'obs=image method=flow policy.backbone=transformer action_horizon=16 encoder.image_model.crop=false training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {in_dist: [92, 712.7], ood: [13, 119.2]}
+    1: {in_dist: [88, 681.8], ood: [20, 169.7]}
+    2: {in_dist: [87, 682.8], ood: [23, 201.5]}
+
+image/flow_unet:
+  config: 'obs=image method=flow policy.backbone=unet action_horizon=16 encoder.image_model.crop=false training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {in_dist: [87, 672.6], ood: [60, 440.9]}
+    1: {in_dist: [86, 662.5], ood: [68, 507.9]}
+    2: {in_dist: [86, 670.6], ood: [57, 440.4]}
+
+state/bfp:
+  config: 'obs=state method=bfp'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269650", in_dist: [100, 778.5], ood: [99, 721.7]}
+    1: {extra: "anchors.scorer_seed=269651", in_dist: [100, 778.9], ood: [100, 732.1]}
+    2: {extra: "anchors.scorer_seed=269652", in_dist: [100, 779.1], ood: [100, 729.4]}
+
+state/bfp_r512_j1_w50:
+  config: 'obs=state method=bfp policy.rank=512 anchors.window=0.5 anchors.demos_per_query=1 anchors.frames_per_demo=16'
+  seeds:
+    0: {extra: "anchors.scorer_seed=269650", in_dist: [100, 778.4], ood: [100, 730]}
+    1: {extra: "anchors.scorer_seed=269651", in_dist: [100, 778.7], ood: [100, 728.6]}
+    2: {extra: "anchors.scorer_seed=269652", in_dist: [100, 779], ood: [100, 733.1]}
+
+state/bfp_sync_r64_goal_image_dino:
+  config: 'obs=state method=bfp anchors=sync obs.low_dim=[proprio,object,goal_repr] policy.rank=64 ++anchors.goal_feature=goal_repr training.num_steps=500000 ++normalization.goal_repr=identity normalization.action=minmax data.val_share=0.1 data.goal_features=data/push_cube_d1/goal_dino.npz data.conditions=data/push_cube_d1/conditions_image_goals.npz'
+  seeds:
+    0: {in_dist: [20, 166], ood: [3, 64.5], flow_error: 3.615}
+    1: {in_dist: [25, 201], ood: [5, 89.3], flow_error: 4.213}
+    2: {in_dist: [20, 174], ood: [6, 81.9], flow_error: 3.036}
+
+state/bfp_sync_r64_goal_image_r3m:
+  config: 'obs=state method=bfp anchors=sync obs.low_dim=[proprio,object,goal_repr] policy.rank=64 ++anchors.goal_feature=goal_repr training.num_steps=500000 ++normalization.goal_repr=identity normalization.action=minmax data.val_share=0.1 data.goal_features=data/push_cube_d1/goal_r3m.npz data.conditions=data/push_cube_d1/conditions_image_goals.npz'
+  seeds:
+    0: {in_dist: [75, 576.3], ood: [22, 297.2], flow_error: 1.669}
+    1: {in_dist: [65, 505.9], ood: [22, 280.3], flow_error: 2.638}
+    2: {in_dist: [75, 583.5], ood: [23, 326], flow_error: 1.628}
+
+state/bfp_sync_r64_goal_position:
+  config: 'obs=state method=bfp anchors=sync policy.rank=64 training.num_steps=500000 normalization.action=minmax data.val_share=0.1 data.conditions=data/push_cube_d1/conditions_image_goals.npz'
+  seeds:
+    0: {in_dist: [100, 766], ood: [85, 614.9], flow_error: 0.776}
+    1: {in_dist: [100, 770], ood: [99, 716.3], flow_error: 0.9061}
+    2: {in_dist: [100, 767.5], ood: [93, 670.9], flow_error: 1.015}
+
+state/bt_r512:
+  config: 'obs=state method=bt policy.rank=512'
+  seeds:
+    0: {in_dist: [100, 778.6], ood: [92, 676.6]}
+    1: {in_dist: [100, 777.9], ood: [94, 685.9]}
+    2: {in_dist: [100, 778.2], ood: [94, 683.9]}
+
+state/concat:
+  config: 'obs=state method=concat ++policy.hidden_dim=821 ++anchors.frozen=true scorer_from=checkpoints/push_cube_d1/state/bfp_s${seed}.safetensors'
+  seeds:
+    0: {in_dist: [100, 777.9], ood: [47, 362.1]}
+    1: {extra: "anchors.scorer_seed=0", in_dist: [100, 778.8], ood: [38, 296.1]}
+    2: {extra: "anchors.scorer_seed=0", in_dist: [100, 778.6], ood: [52, 394.6]}
+
+state/cta:
+  config: 'obs=state method=cta'
+  seeds:
+    0: {in_dist: [99, 779.2], ood: [64, 513.4]}
+    1: {in_dist: [96, 754.8], ood: [28, 220.7]}
+    2: {in_dist: [99, 774.7], ood: [47, 366.2]}
+
+state/darp:
+  config: 'obs=state method=darp'
+  seeds:
+    0: {in_dist: [99, 772.7], ood: [45, 353.7]}
+    1: {in_dist: [100, 778.4], ood: [47, 367.4]}
+    2: {in_dist: [100, 778.4], ood: [44, 344.5]}
+
+state/equidp:
+  config: 'obs=state method=equidp'
+  seeds:
+    0: {in_dist: [100, 780.9], ood: [100, 779.8]}
+    1: {in_dist: [100, 781], ood: [100, 780.1]}
+    2: {in_dist: [100, 781.2], ood: [100, 780.2]}
+
+state/flow:
+  config: 'obs=state method=flow training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {in_dist: [100, 776.8], ood: [45, 350.5]}
+    1: {in_dist: [100, 779.8], ood: [51, 388]}
+    2: {in_dist: [100, 778.8], ood: [51, 387.1]}
+
+state/flow_goal_image_dino:
+  config: 'obs=state method=flow obs.low_dim=[proprio,object,goal_repr] training.num_steps=500000 ++normalization.goal_repr=identity normalization.action=minmax data.val_share=0.1 data.goal_features=data/push_cube_d1/goal_dino.npz data.conditions=data/push_cube_d1/conditions_image_goals.npz'
+  seeds:
+    0: {in_dist: [25, 237.2], ood: [2, 62.2]}
+    1: {in_dist: [45, 355.7], ood: [6, 70.6]}
+    2: {in_dist: [35, 277.5], ood: [6, 94]}
+
+state/flow_goal_image_r3m:
+  config: 'obs=state method=flow obs.low_dim=[proprio,object,goal_repr] training.num_steps=500000 ++normalization.goal_repr=identity normalization.action=minmax data.val_share=0.1 data.goal_features=data/push_cube_d1/goal_r3m.npz data.conditions=data/push_cube_d1/conditions_image_goals.npz'
+  seeds:
+    0: {in_dist: [90, 686.9], ood: [21, 258.6]}
+    1: {in_dist: [85, 658.5], ood: [29, 259.4]}
+    2: {in_dist: [95, 723.5], ood: [26, 293]}
+
+state/flow_goal_position:
+  config: 'obs=state method=flow training.num_steps=500000 normalization.action=minmax data.val_share=0.1 data.conditions=data/push_cube_d1/conditions_image_goals.npz'
+  seeds:
+    0: {in_dist: [100, 770.6], ood: [34, 265.2]}
+    1: {in_dist: [100, 770.6], ood: [29, 228.7]}
+    2: {in_dist: [100, 768], ood: [37, 289.7]}
+
+image/bfp_half_trained:
+  config: 'obs=image method=bfp'
+  seeds:
+    0: {step: 150000}
+    1: {step: 150000}
+    2: {step: 150000}
+
+image/flow_third_trained:
+  config: 'obs=image method=flow encoder.image_model.crop=false training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {step: 100000}
+    1: {step: 100000}
+    2: {step: 100000}
+
+image/flow_two_thirds_trained:
+  config: 'obs=image method=flow encoder.image_model.crop=false training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {step: 200000}
+    1: {step: 200000}
+    2: {step: 200000}
+
+state/bfp_half_trained:
+  config: 'obs=state method=bfp'
+  seeds:
+    0: {step: 150000}
+    1: {step: 150000}
+    2: {step: 150000}
+
+state/flow_third_trained:
+  config: 'obs=state method=flow training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {step: 100000}
+    1: {step: 100000}
+    2: {step: 100000}
+
+state/flow_two_thirds_trained:
+  config: 'obs=state method=flow training.lr=0.001 normalization.action=minmax'
+  seeds:
+    0: {step: 200000}
+    1: {step: 200000}
+    2: {step: 200000}
+
+image/flow_object_color:
+  policy: image/flow
+  test: {task: {environment: {visual_shift: object_color}}}
+  seeds:
+    0: {in_dist: [33, 273.4], ood: [28, 223.5]}
+    1: {in_dist: [30, 246.7], ood: [27, 214.4]}
+    2: {in_dist: [39, 303.3], ood: [23, 192.6]}
+
+image/flow_light_color:
+  policy: image/flow
+  test: {task: {environment: {visual_shift: light_color}}}
+  seeds:
+    0: {in_dist: [17, 136.2], ood: [16, 130.6]}
+    1: {in_dist: [17, 147.4], ood: [10, 88.5]}
+    2: {in_dist: [11, 103], ood: [6, 58.2]}
+
+image/flow_camera_pose:
+  policy: image/flow
+  test: {task: {environment: {visual_shift: camera_pose}}}
+  seeds:
+    0: {in_dist: [32, 252.2], ood: [12, 108.2]}
+    1: {in_dist: [30, 235.4], ood: [11, 99.2]}
+    2: {in_dist: [26, 207.2], ood: [11, 99.4]}
+
+image/flow_distractors:
+  policy: image/flow
+  test: {task: {environment: {visual_shift: distractors}}}
+  seeds:
+    0: {in_dist: [34, 269.7], ood: [26, 206.1]}
+    1: {in_dist: [29, 241.2], ood: [29, 233.5]}
+    2: {in_dist: [40, 311.5], ood: [28, 222.5]}
+
+image/flow_dino_object_color:
+  policy: image/flow_dino
+  test: {task: {environment: {visual_shift: object_color}}}
+  seeds:
+    0: {in_dist: [68, 535.9], ood: [42, 333.4]}
+    1: {in_dist: [74, 571.5], ood: [44, 337.1]}
+    2: {in_dist: [72, 560.2], ood: [49, 383.1]}
+
+image/flow_dino_light_color:
+  policy: image/flow_dino
+  test: {task: {environment: {visual_shift: light_color}}}
+  seeds:
+    0: {in_dist: [69, 539.1], ood: [42, 336.6]}
+    1: {in_dist: [67, 525.4], ood: [47, 374.9]}
+    2: {in_dist: [68, 532.5], ood: [50, 393.4]}
+
+image/flow_dino_camera_pose:
+  policy: image/flow_dino
+  test: {task: {environment: {visual_shift: camera_pose}}}
+  seeds:
+    0: {in_dist: [34, 264.8], ood: [19, 151.9]}
+    1: {in_dist: [33, 262.7], ood: [24, 186.8]}
+    2: {in_dist: [28, 235.3], ood: [24, 190.9]}
+
+image/flow_dino_distractors:
+  policy: image/flow_dino
+  test: {task: {environment: {visual_shift: distractors}}}
+  seeds:
+    0: {in_dist: [84, 647.5], ood: [30, 245]}
+    1: {in_dist: [83, 635.1], ood: [34, 272.8]}
+    2: {in_dist: [82, 635.2], ood: [36, 283.7]}

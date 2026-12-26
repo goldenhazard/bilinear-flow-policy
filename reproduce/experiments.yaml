@@ -1,0 +1,158 @@
+# The experiments of the paper and their runs, which are described in runs/<task>.yaml.
+
+toy:
+  title: "Toy problems: Tables 1 and 9, Figure 17"
+  runs:
+    toy: [mm_pg_sm/flow, mm_pg_sm/bt, mm_pg_sm/bfp, mm_pg_pm/flow, mm_pg_pm/bt, mm_pg_pm/bfp, mm_widen/flow, mm_widen/bt, mm_widen/bfp]
+
+main:
+  title: "Main comparison: Tables 5 and 6, Figures 4a and 13 to 16"
+  runs:
+    push_cube_d0: [state/flow, state/darp, state/cta, state/equidp, state/bt, state/bfp_r128_j1, image/flow, image/darp, image/cta_image, image/equidp_c4, image/bt_r32, image/bfp_r128_j1]
+    push_cube_d1: [state/flow, state/darp, state/cta, state/equidp, state/bt_r512, state/bfp_r512_j1_w50, image/flow, image/darp, image/cta_image, image/equidp, image/bt_r32, image/bfp_j1_no_phases]
+    relocate_d0: [state/flow, state/darp, state/cta, state/equidp, state/bt, state/bfp_r128_j1, image/flow, image/darp, image/cta_image, image/equidp, image/bt_r32, image/bfp_r512_j1]
+    relocate_d1: [state/flow, state/darp, state/cta, state/equidp, state/bt, state/bfp_r512_j1, image/flow, image/darp, image/cta_image, image/equidp, image/bt, image/bfp_r512]
+    rotate_pen: [state/flow, state/darp, state/cta, state/equidp, state/bt_r512, state/bfp, image/flow, image/darp, image/cta_image, image/equidp, image/bt_r512, image/bfp]
+    pick_cube: [state/flow, state/darp, state/cta, state/equidp, state/bt_r32, state/bfp_j1, image/flow, image/darp, image/cta_image, image/equidp, image/bt_r32, image/bfp]
+    stack_cube: [state/flow, state/darp, state/cta, state/equidp, state/bt_r32, state/bfp, image/flow, image/darp, image/cta_image, image/equidp, image/bt_r32, image/bfp]
+
+one_setting:
+  title: "BFP with the same settings on all tasks"
+  runs:
+    push_cube_d0: [state/bfp, image/bfp]
+    push_cube_d1: [state/bfp, image/bfp]
+    relocate_d0: [state/bfp, image/bfp]
+    relocate_d1: [state/bfp, image/bfp]
+    rotate_pen: [state/bfp, image/bfp]
+    pick_cube: [state/bfp, image/bfp]
+    stack_cube: [state/bfp, image/bfp]
+
+encoders:
+  title: "Image encoders: Figures 5b and 18a, BFP with DINOv3 or from scratch only on RotatePen"
+  runs:
+    push_cube_d0: [image/bfp, image/flow, image/flow_dino, image/flow_scratch, image/cta_image_val10, image/cta]
+    push_cube_d1: [image/bfp, image/flow, image/flow_dino, image/flow_scratch, image/cta_image_val10, image/cta]
+    relocate_d0: [image/bfp, image/flow, image/flow_dino, image/flow_scratch, image/cta_image_val10, image/cta]
+    relocate_d1: [image/bfp, image/flow, image/flow_dino, image/flow_scratch, image/cta_image, image/cta]
+    rotate_pen: [image/bfp, image/flow, image/bfp_dino, image/flow_dino, image/bfp_scratch, image/flow_scratch, image/cta_image_view_2_val10, image/cta_view_2]
+
+retrieval:
+  title: "Learned, synchronized and random anchors: Figure 5b"
+  runs:
+    push_cube_d0: [image/bfp_sync, image/bfp_uniform_r128, image/bfp_r128]
+    push_cube_d1: [image/bfp_sync_r128, image/bfp_uniform, image/bfp_r512]
+    relocate_d0: [image/bfp_sync, image/bfp_uniform, image/bfp_r512]
+    relocate_d1: [image/bfp_sync, image/bfp_uniform_r128, image/bfp_r512]
+    rotate_pen: [image/bfp_sync_r512, image/bfp_uniform_r512, image/bfp]
+
+backbones:
+  title: "Network architectures: Figure 5b, BFP only on RotatePen"
+  runs:
+    push_cube_d0: [image/flow_chunks, image/flow_unet, image/flow_transformer]
+    push_cube_d1: [image/flow_chunks, image/flow_unet, image/flow_transformer]
+    relocate_d0: [image/flow_chunks, image/flow_unet, image/flow_transformer]
+    relocate_d1: [image/flow_chunks, image/flow_unet, image/flow_transformer]
+    rotate_pen: [image/bfp_chunks, image/flow_chunks, image/bfp_unet, image/flow_unet, image/bfp_transformer, image/flow_transformer]
+
+ranks:
+  title: "Rank of the bilinear head: Figure 5b"
+  runs:
+    push_cube_d0: [image/bfp, image/bfp_r128, image/bfp_r512]
+    push_cube_d1: [image/bfp, image/bfp_r128, image/bfp_r512]
+    relocate_d0: [image/bfp, image/bfp_r128, image/bfp_r512]
+    relocate_d1: [image/bfp, image/bfp_r128, image/bfp_r512]
+    rotate_pen: [image/bfp, image/bfp_r128, image/bfp_r512]
+
+symmetries:
+  title: "EquiDP with other symmetries and cameras: Figure 18b"
+  runs:
+    push_cube_d0: [image/equidp, image/equidp_topview, image/bfp_r128]
+    push_cube_d1: [image/equidp, image/equidp_topview, image/bfp_r512]
+    relocate_d0: [image/equidp, image/equidp_c4, image/bfp_r512]
+    relocate_d1: [image/equidp_val5, image/equidp_c4_val5, image/bfp_r512]
+
+phase_estimators:
+  title: "Learned phases: Table 12"
+  runs:
+    push_cube_d1: [image/bfp_r128, image/bfp_r128_sarm, image/bfp_r128_car, image/bt, image/flow]
+    relocate_d1: [image/bfp_r128, image/bfp_r128_sarm, image/bfp_r128_car, image/bt, image/flow]
+    pick_cube: [image/bfp_r128, image/bfp_r128_sarm, image/bfp_r128_car, image/bt, image/flow]
+    stack_cube: [image/bfp_r128, image/bfp_r128_sarm, image/bfp_r128_car, image/bt, image/flow]
+
+phase_noise:
+  title: "Noisy phases: Table 13, only the rows without noise"
+  runs:
+    push_cube_d0: [image/bfp_r128, image/bfp_sync_r128, image/bfp_uniform_r128, image/bt_r32, image/flow]
+    push_cube_d1: [image/bfp_r128, image/bfp_sync_r128, image/bfp_uniform_r128, image/bt_r32, image/flow]
+    relocate_d0: [image/bfp_r128, image/bfp_sync_r128, image/bfp_uniform_r128, image/bt_r32, image/flow]
+    relocate_d1: [image/bfp_r128, image/bfp_sync_r128, image/bfp_uniform_r128, image/bt, image/flow]
+    pick_cube: [image/bfp_r128, image/bfp_sync_r128, image/bfp_uniform_r128, image/bt_r32, image/flow]
+    stack_cube: [image/bfp_r128, image/bfp_sync_r128, image/bfp_uniform_r128, image/bt_r32, image/flow]
+
+matched_head:
+  title: "BFP without the bilinear form: Table 14, from images only on RotatePen"
+  runs:
+    push_cube_d0: [state/flow, image/flow, state/concat, state/bfp, image/bfp]
+    push_cube_d1: [state/flow, image/flow, state/concat, state/bfp, image/bfp]
+    relocate_d0: [state/flow, image/flow, state/concat, state/bfp, image/bfp]
+    relocate_d1: [state/flow, image/flow, state/concat, state/bfp, image/bfp]
+    rotate_pen: [state/flow, image/flow, state/concat, image/concat, state/bfp, image/bfp]
+    pick_cube: [state/flow, image/flow, state/concat, state/bfp, image/bfp]
+    stack_cube: [state/flow, image/flow, state/concat, state/bfp, image/bfp]
+
+image_goals:
+  title: "Goals given as images: Table 15"
+  runs:
+    push_cube_d1: [state/bfp_sync_r64_goal_position, state/flow_goal_position, state/bfp_sync_r64_goal_image_r3m, state/flow_goal_image_r3m, state/bfp_sync_r64_goal_image_dino, state/flow_goal_image_dino]
+    relocate_d1: [state/bfp_sync_r64_goal_position, state/flow_goal_position, state/bfp_sync_r64_goal_image_r3m, state/flow_goal_image_r3m, state/bfp_sync_r64_goal_image_dino, state/flow_goal_image_dino]
+
+visual_shift:
+  title: "Changed scenes at test time: Table 17, BFP only without a change, and not with DINOv3"
+  runs:
+    push_cube_d1: [image/flow, image/bfp_r512, image/flow_dino, image/flow_object_color, image/flow_light_color, image/flow_camera_pose, image/flow_distractors, image/flow_dino_object_color, image/flow_dino_light_color, image/flow_dino_camera_pose, image/flow_dino_distractors]
+    relocate_d1: [image/flow, image/bfp_r512, image/flow_dino, image/flow_object_color, image/flow_light_color, image/flow_camera_pose, image/flow_distractors, image/flow_dino_object_color, image/flow_dino_light_color, image/flow_dino_camera_pose, image/flow_dino_distractors]
+
+dataset_size:
+  title: "Number of demonstrations: Figure 20, BFP only with all of them"
+  runs:
+    push_cube_d0: [image/bfp_r128, image/flow_n200, image/flow_n150, image/flow_n100, image/flow_n50, image/flow_n25]
+    push_cube_d1: [image/bfp_r128, image/flow_n200, image/flow_n150, image/flow_n100, image/flow_n50, image/flow_n25]
+    relocate_d0: [image/bfp_r128, image/flow_n100, image/flow_n75, image/flow_n50, image/flow_n25, image/flow_n12]
+    relocate_d1: [image/bfp_r128, image/flow_n250, image/flow_n188, image/flow_n125, image/flow_n62, image/flow_n31]
+    pick_cube: [image/bfp_r128, image/flow, image/flow_n150, image/flow_n100, image/flow_n50, image/flow_n25]
+    stack_cube: [image/bfp_r128, image/flow, image/flow_n150, image/flow_n100, image/flow_n50, image/flow_n25]
+
+flow_error:
+  title: "Goals given as images, flow error on held-out demonstrations: Table 16, which has the last weights and not their moving average"
+  measure: flow_error
+  runs:
+    push_cube_d1: [state/bfp_sync_r64_goal_position, state/bfp_sync_r64_goal_image_r3m, state/bfp_sync_r64_goal_image_dino]
+    relocate_d1: [state/bfp_sync_r64_goal_position, state/bfp_sync_r64_goal_image_r3m, state/bfp_sync_r64_goal_image_dino]
+
+extrapolation:
+  title: "Flow error on unseen goals, predicted from the held-out error and from the residual coverage: Figure 5a"
+  measure: extrapolation
+  paper:
+    flow: [0.58, 0.62, 0.49, 0.66, 0.45]
+    bfp: [0.30, 0.47, 0.44, 0.66, 0.78]
+    coverage: [0.72, 0.60, 0.49, 0.37, 0.33]
+  runs:
+    push_cube_d0: [state/bfp_half_trained, state/bfp, state/flow_third_trained, state/flow_two_thirds_trained, state/flow, image/bfp_half_trained, image/bfp, image/flow_third_trained, image/flow_two_thirds_trained, image/flow]
+    push_cube_d1: [state/bfp_half_trained, state/bfp, state/flow_third_trained, state/flow_two_thirds_trained, state/flow, image/bfp_half_trained, image/bfp, image/flow_third_trained, image/flow_two_thirds_trained, image/flow]
+    relocate_d0: [state/bfp_half_trained, state/bfp, state/flow_third_trained, state/flow_two_thirds_trained, state/flow, image/bfp_half_trained, image/bfp, image/flow_third_trained, image/flow_two_thirds_trained, image/flow]
+    relocate_d1: [state/bfp_half_trained, state/bfp, state/flow_third_trained, state/flow_two_thirds_trained, state/flow, image/bfp_half_trained, image/bfp, image/flow_third_trained, image/flow_two_thirds_trained, image/flow]
+    rotate_pen: [state/bfp_half_trained, state/bfp, state/flow_third_trained, state/flow_two_thirds_trained, state/flow, image/bfp_half_trained, image/bfp, image/flow_third_trained, image/flow_two_thirds_trained, image/flow]
+    pick_cube: [state/bfp, image/bfp]
+    stack_cube: [state/bfp, image/bfp]
+
+settings:
+  title: "BFP from images: the settings of which the main comparison takes the best one for each task"
+  runs:
+    push_cube_d0: [image/bfp, image/bfp_j1, image/bfp_r128, image/bfp_r128_j1, image/bfp_r512, image/bfp_r512_j1]
+    push_cube_d1: [image/bfp, image/bfp_j1, image/bfp_j1_no_phases, image/bfp_r128, image/bfp_r128_j1, image/bfp_r512, image/bfp_r512_j1]
+    relocate_d0: [image/bfp, image/bfp_j1, image/bfp_r128, image/bfp_r128_j1, image/bfp_r512, image/bfp_r512_j1]
+    relocate_d1: [image/bfp, image/bfp_j1, image/bfp_r128, image/bfp_r128_j1, image/bfp_r512, image/bfp_r512_j1]
+    rotate_pen: [image/bfp, image/bfp_r128, image/bfp_r512]
+    pick_cube: [image/bfp, image/bfp_j1, image/bfp_r128, image/bfp_r128_j1]
+    stack_cube: [image/bfp, image/bfp_j1, image/bfp_r128, image/bfp_r128_j1]
+

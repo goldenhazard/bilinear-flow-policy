@@ -1,0 +1,5 @@
+# @package anchors
+num_near: 536
+keep_share: 0.1232
+lookback: 2
+decay: -0.1467619594668312

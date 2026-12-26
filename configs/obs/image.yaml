@@ -1,0 +1,6 @@
+# @package _global_
+# The policy sees camera images, the state of the robot, and the goal.
+defaults:
+  - /encoder: r3m
+obs: {low_dim: [proprio, goal], cameras: "${task.cameras}"}
+data: {file: "data/${task.name}/${oc.select:task.image_file,demos.npz}"}

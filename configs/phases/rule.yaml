@@ -1,0 +1,3 @@
+# @package _global_
+# The hand-written rule of the task, which reads only what the policy sees.
+phases: ${task.phases.${hydra:runtime.choices.obs}}

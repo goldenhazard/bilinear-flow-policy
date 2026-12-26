@@ -1,0 +1,3 @@
+# The same step of a random demonstration. In rollouts, the demonstration is chosen by its goal: the change from it to the
+# goal of the episode should be one that is common between demonstrations, see bfp.anchors.base.GoalRetrieval.
+_target_: bfp.anchors.SyncAnchorPolicy

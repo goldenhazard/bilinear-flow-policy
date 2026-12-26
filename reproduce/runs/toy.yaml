@@ -1,0 +1,65 @@
+# Runs on the toy problems:  bfp-train task=toy seed=<seed> <config>
+# in_dist and ood: NW2 and balance error, the stored result.
+
+mm_pg_sm/flow:
+  config: 'task.problem=mm_pg_sm obs=state method=flow'
+  seeds:
+    0: {in_dist: [0.225, 0.082], ood: [0.292, 0.069]}
+    1: {in_dist: [0.231, 0.086], ood: [0.307, 0.082]}
+    2: {in_dist: [0.240, 0.091], ood: [0.289, 0.067]}
+
+mm_pg_sm/bt:
+  config: 'task.problem=mm_pg_sm obs=state method=bt'
+  seeds:
+    0: {in_dist: [0.513, 0.500], ood: [0.532, 0.500]}
+    1: {in_dist: [0.512, 0.500], ood: [0.532, 0.500]}
+    2: {in_dist: [0.513, 0.500], ood: [0.536, 0.500]}
+
+mm_pg_sm/bfp:
+  config: 'task.problem=mm_pg_sm obs=state method=bfp anchors=uniform'
+  seeds:
+    0: {in_dist: [0.141, 0.023], ood: [0.172, 0.030]}
+    1: {in_dist: [0.150, 0.032], ood: [0.176, 0.040]}
+    2: {in_dist: [0.145, 0.025], ood: [0.169, 0.033]}
+
+mm_pg_pm/flow:
+  config: 'task.problem=mm_pg_pm obs=state method=flow'
+  seeds:
+    0: {in_dist: [0.247, 0.087], ood: [0.985, 0.328]}
+    1: {in_dist: [0.243, 0.085], ood: [0.962, 0.328]}
+    2: {in_dist: [0.248, 0.089], ood: [0.973, 0.329]}
+
+mm_pg_pm/bt:
+  config: 'task.problem=mm_pg_pm obs=state method=bt'
+  seeds:
+    0: {in_dist: [1.100, 0.500], ood: [1.160, 0.500]}
+    1: {in_dist: [1.194, 0.500], ood: [1.328, 0.500]}
+    2: {in_dist: [1.100, 0.500], ood: [1.240, 0.500]}
+
+mm_pg_pm/bfp:
+  config: 'task.problem=mm_pg_pm obs=state method=bfp anchors=uniform'
+  seeds:
+    0: {in_dist: [0.429, 0.084], ood: [0.562, 0.198]}
+    1: {in_dist: [0.415, 0.073], ood: [0.569, 0.199]}
+    2: {in_dist: [0.440, 0.066], ood: [0.608, 0.193]}
+
+mm_widen/flow:
+  config: 'task.problem=mm_widen obs=state method=flow'
+  seeds:
+    0: {in_dist: [0.186, 0.087], ood: [0.252, 0.079]}
+    1: {in_dist: [0.184, 0.085], ood: [0.250, 0.078]}
+    2: {in_dist: [0.185, 0.086], ood: [0.245, 0.075]}
+
+mm_widen/bt:
+  config: 'task.problem=mm_widen obs=state method=bt'
+  seeds:
+    0: {in_dist: [0.534, 0.500], ood: [0.514, 0.500]}
+    1: {in_dist: [0.534, 0.500], ood: [0.511, 0.500]}
+    2: {in_dist: [0.534, 0.500], ood: [0.510, 0.500]}
+
+mm_widen/bfp:
+  config: 'task.problem=mm_widen obs=state method=bfp anchors=uniform'
+  seeds:
+    0: {in_dist: [0.105, 0.032], ood: [0.203, 0.074]}
+    1: {in_dist: [0.099, 0.029], ood: [0.216, 0.080]}
+    2: {in_dist: [0.095, 0.026], ood: [0.211, 0.081]}

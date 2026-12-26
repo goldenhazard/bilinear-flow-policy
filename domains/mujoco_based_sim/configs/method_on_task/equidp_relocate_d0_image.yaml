@@ -1,0 +1,10 @@
+# @package policy
+# How EquiDP divides the numbers of this task, see bfp.baselines.equidp.EquiDPPolicy.
+symmetry: mirror  # left and right are mirrored
+obs_vectors: ["goal@0,1", "object@3,4"]
+obs_odd: ["proprio@4-5"]
+obs_scalars: ["goal@2", "object@5", "proprio@1", "proprio@3", "proprio@6-29"]
+action_vectors: [[0, 2]]
+action_odd: [4, 5]
+action_center: {0: -0.00692}
+image_key: free

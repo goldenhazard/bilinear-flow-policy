@@ -1,0 +1,4 @@
+# @package _global_
+obs: {low_dim: [joints, proprio, object, goal, goal_rotation, offsets]}
+policy: {low_alpha: 0.1875}
+training: {max_norm: null}

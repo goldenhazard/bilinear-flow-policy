@@ -1,0 +1,18 @@
+# @package _global_
+# ManiSkill: bring a cube to a goal in the air.
+task:
+  name: pick_cube
+  environment: {_target_: domains.maniskill.tasks.PickCube}
+  low_dim: [proprio, goal, object]
+  cameras: [base_camera]
+  image_file: demos_image.npz  # another recording of the demonstrations
+  crop: true
+  phases:
+    state: {_target_: bfp.anchors.RulePhases, rule: {_target_: domains.maniskill.phases.PickCubeState}}
+    image: {_target_: bfp.anchors.RulePhases, rule: {_target_: domains.maniskill.phases.PickCube}}
+    car: domains.maniskill.car.pick_cube
+  backbone: unet
+  num_steps: 300000
+action_horizon: 16
+data: {val_share: 0.05}
+normalization: {cameras: std}

@@ -1,0 +1,6 @@
+# @package _global_
+# BFP without the bilinear form: one network sees anchor and residual side by side.
+# In the paper, it used the trained anchor policy of a BFP run:  scorer_from=<checkpoint> anchors.frozen=true
+defaults:
+  - /anchors: learned
+policy: {_target_: bfp.policies.ConcatFlowPolicy, backbone: "${task.backbone}"}

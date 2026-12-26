@@ -1,0 +1,16 @@
+# @package _global_
+# Adroit: bring a ball to a goal in the air. The ball always starts at the same place.
+task:
+  name: relocate_d0
+  environment: {_target_: domains.mujoco_based_sim.tasks.Relocate}
+  low_dim: [proprio, object, goal]
+  cameras: [free]
+  crop: true
+  phases:
+    state: {_target_: bfp.anchors.RulePhases, rule: {_target_: domains.mujoco_based_sim.phases.RelocateState}}
+    image: {_target_: bfp.anchors.RulePhases, rule: {_target_: domains.mujoco_based_sim.phases.relocate_d0}}
+  backbone: mlp
+  num_steps: 120000
+action_horizon: 1
+data: {val_share: 0.05}
+normalization: {action: std}

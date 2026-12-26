@@ -1,0 +1,63 @@
+# Trains one policy:  bfp-train task=push_cube_d1 obs=image method=bfp seed=0
+# Every entry can be changed the same way, for example  policy.rank=128 training.num_steps=1000
+# The paper chose some settings for each task. They are in reproduce/runs/, and  bfp-reproduce main --show  prints them.
+defaults:
+  - _self_
+  - obs: image          # state or image
+  - phases: rule        # rule, none, and for some tasks sarm or car
+  - task: push_cube_d1  # domains/*/configs/task/
+  - method: bfp         # bfp, flow, bt, concat, darp, cta, cta_image, equidp
+  - optional method_on_task: ${method}_${task}_${obs}  # some baselines have other settings for each task
+  - override hydra/job_logging: stdout
+
+# For example push_cube_d1_image_bfp_s0, and with other changes push_cube_d1_image_bfp_s0_policy.rank-128
+name: ${task.name}_${hydra:runtime.choices.obs}_${hydra:runtime.choices.method}_s${seed}${suffix:${hydra:job.override_dirname}}
+output: runs/${name}    # checkpoints, log.csv, and the results of bfp-eval
+overwrite: false        # replace the checkpoints of another run in this folder
+seed: 0
+device: cuda
+
+data:
+  file: data/${task.name}/demos.npz
+  conditions: data/${task.name}/conditions.npz  # start and goal of every test episode
+  features: data/${task.name}/features  # of the images, computed once
+  num_demos: null       # use only the first ones
+  val_share: 0.05       # the last demonstrations are kept for validation
+  train_on_all: false   # train on those, too
+  goal_features: null   # a file with features of images of the goals, the part `goal_repr` of the observations
+  image_size: null      # shrink the images, for networks that are trained from scratch
+
+normalization:          # std: zero mean and unit variance, minmax: -1 to 1, identity: as it is
+  low_dim: std
+  cameras: identity
+  action: minmax
+
+anchors: null
+sampler: null           # for methods with their own training batches
+scorer_from: null       # checkpoint of another run, whose anchor policy this one uses
+
+training:
+  num_steps: ${task.num_steps}
+  batch_size: 32
+  optimizer: Adam
+  lr: 1.0e-4
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+  warmup_steps: null    # null: constant learning rate
+  max_norm: 1.0         # of the gradient
+  average: true         # evaluate the moving average of the weights
+  save_steps: []        # checkpoints before the last step
+
+evaluation:
+  all_anchors: true     # take anchors from all demonstrations, also from those for validation
+  exec_horizon: null    # actions to execute before planning again. null: half of the predicted ones
+
+hydra:
+  searchpath:
+    - file://${oc.env:BFP_ROOT}/domains/toy_problem/configs
+    - file://${oc.env:BFP_ROOT}/domains/mujoco_based_sim/configs
+    - file://${oc.env:BFP_ROOT}/domains/maniskill/configs
+  run: {dir: "${output}"}
+  job: {config: {override_dirname: {exclude_keys: [task, task.problem, obs, method, seed, name, output, overwrite, device]}}}
+  sweep: {dir: ., subdir: "${output}"}  # with -m, bfp-train runs all combinations:  bfp-train -m seed=0,1,2
+  output_subdir: null

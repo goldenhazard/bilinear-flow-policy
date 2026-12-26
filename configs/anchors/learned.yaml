@@ -1,0 +1,8 @@
+# The learned anchor policy: 16 candidates from phases that fit the query, weighted by a trained scorer.
+_target_: bfp.anchors.LearnedAnchorPolicy
+phases: ${phases}
+window: 0.25          # share of a phase in which the candidates of a demonstration lie
+demos_per_query: ${oc.select:task.demos_per_query,4}
+frames_per_demo: ${oc.select:task.frames_per_demo,4}
+seed: ${seed}
+scorer_seed: ${seed}  # for the weights of the scorer

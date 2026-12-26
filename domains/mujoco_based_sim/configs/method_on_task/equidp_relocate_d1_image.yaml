@@ -1,0 +1,5 @@
+# @package policy
+defaults:
+  - equidp_relocate_d0_image
+  - _self_
+image_key: view_1

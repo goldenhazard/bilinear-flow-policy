@@ -1,0 +1,3 @@
+# @package _global_
+policy: {low_alpha: 0.1875}
+training: {max_norm: null}

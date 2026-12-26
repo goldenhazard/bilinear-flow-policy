@@ -1,0 +1,20 @@
+# @package _global_
+# Regression with two right answers to every input. The data comes from  python -m domains.toy_problem.problems
+#   bfp-train task=toy task.problem=mm_pg_pm method=bfp anchors=uniform      # or method=flow, or method=bt
+defaults:
+  - override /obs: state
+  - override /phases: none
+  - _self_
+task:
+  problem: mm_pg_sm  # mm_pg_sm, mm_pg_pm or mm_widen
+  name: toy_${task.problem}
+  environment: {_target_: domains.toy_problem.problems.ToyProblem, name: "${task.problem}"}
+  low_dim: [x]
+  cameras: []
+  phases: {state: null}
+  backbone: mlp
+  num_steps: 93600   # 300 times through the data
+action_horizon: 1
+data: {val_share: 0.0}
+normalization: {action: std}
+training: {batch_size: 64, max_norm: null}

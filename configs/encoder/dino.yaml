@@ -1,0 +1,3 @@
+# The DINOv3 ViT-B/16, frozen.
+image_model: {_target_: bfp.encoders.TimmModel, name: vit_base_patch16_dinov3, pretrained: true}
+frozen: true

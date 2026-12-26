@@ -1,0 +1,3 @@
+# @package policy
+defaults:
+  - equidp_relocate_d0_state

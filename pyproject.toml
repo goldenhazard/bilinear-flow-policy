@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bilinear-flow-policy"
+version = "0.1.0"
+description = "Bilinear Flow Policy: flow matching that extrapolates through a bilinear anchor-residual model"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+
+[project.scripts]
+bfp-train = "bfp.commands:train"
+bfp-eval = "bfp.commands:evaluate_checkpoint"
+bfp-diagnose = "bfp.commands:diagnose_checkpoint"
+bfp-phases = "bfp.commands:label_phases"
+bfp-reproduce = "bfp.reproduce:main"
+bfp-download = "bfp.download:main"
+bfp-benchmark = "bfp.benchmark:main"
+bfp-compare = "bfp.compare:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["bfp*", "domains*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+pythonpath = ["src", "."]

@@ -1,0 +1,17 @@
+# @package _global_
+# ManiSkill: put a cube on another one, whose position is the goal.
+task:
+  name: stack_cube
+  environment: {_target_: domains.maniskill.tasks.StackCube}
+  low_dim: [proprio, object, goal, goal_rotation]
+  cameras: [base_camera, hand_camera]
+  image_file: demos_image.npz  # another recording of the demonstrations
+  crop: true
+  phases:
+    state: {_target_: bfp.anchors.RulePhases, rule: {_target_: domains.maniskill.phases.StackCubeState}}
+    image: {_target_: bfp.anchors.RulePhases, rule: {_target_: domains.maniskill.phases.StackCube}}
+    car: domains.maniskill.car.stack_cube
+  backbone: unet
+  num_steps: 300000
+action_horizon: 16
+data: {val_share: 0.05}

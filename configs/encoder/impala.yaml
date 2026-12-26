@@ -1,0 +1,3 @@
+# CTA's small network, trained together with the policy.
+image_model: {_target_: bfp.baselines.cta.Impala}
+frozen: false

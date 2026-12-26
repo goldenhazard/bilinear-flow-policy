@@ -1,0 +1,10 @@
+# @package _global_
+# Phases from a rule that a language model has written.
+phases:
+  _target_: bfp.anchors.EstimatedPhases
+  file: data/${task.name}/phases_car.npz  # from bfp-phases
+  use_progress: false
+  estimator:
+    _target_: bfp.anchors.CodeAsReward
+    module: ${oc.select:task.phases.car,null}
+    camera: ${task.cameras[0]}

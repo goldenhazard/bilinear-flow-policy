@@ -1,0 +1,5 @@
+# @package policy
+# How EquiDP divides the numbers of this task, see bfp.baselines.equidp.EquiDPPolicy.
+symmetry: mirror  # left and right are mirrored
+obs_vectors: ["goal@0,1"]
+obs_scalars: ["goal@2", "proprio@0-26", "object@0-17"]

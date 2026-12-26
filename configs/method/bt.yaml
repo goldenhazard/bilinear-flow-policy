@@ -1,0 +1,5 @@
+# @package _global_
+# Bilinear transduction: regression instead of flow matching, with synchronized anchors.
+defaults:
+  - /anchors: sync
+policy: {_target_: bfp.policies.BilinearTransduction, backbone: "${task.backbone}", rank: 128}

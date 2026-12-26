@@ -1,0 +1,5 @@
+# @package policy
+hidden_dim: 1000
+hidden_depth: 3
+fourier_freqs: 64
+num_inference_steps: 50

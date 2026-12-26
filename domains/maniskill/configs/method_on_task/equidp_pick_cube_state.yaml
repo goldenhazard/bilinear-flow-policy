@@ -1,0 +1,6 @@
+# @package policy
+# How EquiDP divides the numbers of this task, see bfp.baselines.equidp.EquiDPPolicy.
+symmetry: c4  # rotations by 90 degrees around the vertical axis
+obs_vectors: ["goal@0,1", "object@0,1", "proprio@1,2"]
+obs_scalars: ["goal@2", "proprio@0", "proprio@3-7", "object@2-6"]
+action_vectors: [[0, 1]]

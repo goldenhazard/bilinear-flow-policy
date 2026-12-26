@@ -1,0 +1,6 @@
+# @package _global_
+# Bilinear Flow Policy: flow matching, bilinear in an anchor and the residual to it, with learned anchors.
+# Ablations:  anchors=sync  or  anchors=uniform
+defaults:
+  - /anchors: learned
+policy: {_target_: bfp.policies.BilinearFlowPolicy, backbone: "${task.backbone}", rank: 32}

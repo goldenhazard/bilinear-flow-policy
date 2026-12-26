@@ -1,0 +1,17 @@
+# @package _global_
+# Meta-World: push a cube to a goal on the table. The cube always starts at the same place.
+task:
+  name: push_cube_d0
+  environment: {_target_: domains.mujoco_based_sim.tasks.PushCube}
+  low_dim: [proprio, object, goal]
+  cameras: [corner]
+  image_file: demos_image.npz  # the same demonstrations, whose states are rounded to single precision
+  crop: true
+  phases:
+    state: {_target_: bfp.anchors.RulePhases, rule: {_target_: domains.mujoco_based_sim.phases.PushCubeState}}
+    image: {_target_: bfp.anchors.RulePhases, rule: {_target_: domains.mujoco_based_sim.phases.push_cube_d0}}
+  backbone: mlp
+  num_steps: 300000
+action_horizon: 1
+data: {val_share: 0.05}
+normalization: {action: std}

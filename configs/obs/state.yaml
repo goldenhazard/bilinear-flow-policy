@@ -1,0 +1,5 @@
+# @package _global_
+# The policy sees the state of the robot and of the objects.
+defaults:
+  - /encoder: none
+obs: {low_dim: "${task.low_dim}", cameras: []}

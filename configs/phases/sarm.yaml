@@ -1,0 +1,9 @@
+# @package _global_
+# Phases and progress from a trained network that sees the images.
+phases:
+  _target_: bfp.anchors.EstimatedPhases
+  file: data/${task.name}/phases_sarm.npz  # from bfp-phases
+  estimator:
+    _target_: bfp.anchors.SARM
+    file: data/${task.name}/sarm.safetensors
+    camera: ${task.cameras[0]}

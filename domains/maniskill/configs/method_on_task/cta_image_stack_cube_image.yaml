@@ -1,0 +1,3 @@
+# @package _global_
+defaults:
+  - cta_image_pick_cube_image

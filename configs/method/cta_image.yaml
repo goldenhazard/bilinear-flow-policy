@@ -1,0 +1,10 @@
+# @package _global_
+# CTA with obs=image as in the paper: it trains a small image network of its own, on all demonstrations.
+defaults:
+  - cta
+  - override /encoder: impala
+  - _self_
+obs: {low_dim: [proprio]}  # the goal is an image, too
+policy: {separate_goal_encoder: true}
+data: {image_size: 64, train_on_all: true}
+normalization: {cameras: identity}

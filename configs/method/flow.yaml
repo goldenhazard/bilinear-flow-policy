@@ -1,0 +1,3 @@
+# @package _global_
+# Flow matching without anchors.
+policy: {_target_: bfp.policies.FlowPolicy, backbone: "${task.backbone}"}

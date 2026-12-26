@@ -1,0 +1,10 @@
+# @package _global_
+# EquiDP: flow matching with a network that is equivariant to a symmetry of the task.
+# It has its own image network, and configs/method_on_task/ of each domain says which numbers it sees.
+defaults:
+  - override /encoder: none
+  - _self_
+policy: {_target_: bfp.baselines.equidp.EquiDPPolicy, backbone: "${task.backbone}"}
+obs: null
+normalization: null
+training: {optimizer: AdamW, weight_decay: 1.0e-6, betas: [0.95, 0.999], warmup_steps: 500}

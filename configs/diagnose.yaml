@@ -1,0 +1,14 @@
+# Measures the flow error and the residual coverage of a checkpoint without a simulator (Figure 5a, Table 16):
+#   bfp-diagnose checkpoint=runs/push_cube_d1_image_bfp_s0/step_300000.safetensors
+defaults:
+  - _self_
+  - override hydra/job_logging: stdout
+
+checkpoint: ???
+unseen: true            # also on demonstrations for goals outside the training range, data/<task>/demos_ood*.npz
+device: cuda
+output: null            # null: next to the checkpoint, <checkpoint>_diagnostics.json
+
+hydra:
+  run: {dir: .}
+  output_subdir: null

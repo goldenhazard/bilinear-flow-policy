@@ -1,0 +1,11 @@
+# @package _global_
+# DARP: flow matching on the differences to the nearest demonstrated frames.
+policy: {_target_: bfp.baselines.darp.DARPPolicy, backbone: "${task.backbone}"}
+anchors:  # the frames with the nearest last observations
+  _target_: bfp.baselines.darp.NearestFrames
+  num_near: 174
+  keep_share: 0.38094660733665014
+  lookback: 34
+  decay: -0.5075966299905339
+training: {weight_decay: 1.0e-5}
+evaluation: {all_anchors: false}
