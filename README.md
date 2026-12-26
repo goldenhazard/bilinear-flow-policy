@@ -134,9 +134,8 @@ unseen goals (ood): 78% success, mean return 586.3
 | `bfp_s0_goals.png` | which goals were solved, and the success near and far from the demonstrations, with `visualize=4` |
 
 <sub>**Different numbers?** Another GPU changes a few episodes, and training seeds differ by about 10 points here, so compare
-averages of three. The main table of the paper has another setting of BFP on this task, see
-[docs/reproduce.md](docs/reproduce.md). Render on a GPU, because a CPU draws the images differently. If you see any other
-inconsistency, please help us and [open an issue](https://github.com/goldenhazard/bilinear-flow-policy/issues/new?template=different_result.md).</sub>
+averages of three. The main table of the paper has another setting of BFP on this task, which `bfp-reproduce main` tests.
+Render on a GPU, because a CPU draws the images differently. If you see any other inconsistency, please help us and [open an issue](https://github.com/goldenhazard/bilinear-flow-policy/issues/new?template=different_result.md).</sub>
 
 ## 🩺 4. Diagnose before any rollout
 
@@ -181,7 +180,8 @@ A new task needs a class for its simulator, demonstrations, and a config. A new 
 
 ## 🔬 6. Reproduce the paper
 
-We think that scientific honesty matters more than anything else. So we try our best to make every number of the paper something that you can reproduce:
+We think that scientific honesty matters more than anything else. So we try our best to make every number of the paper
+something that you can reproduce:
 
 - **Every run of these experiments is listed** with its settings, seed and stored result in [reproduce/runs/](reproduce/runs/).
 - **The policies are released** with all their seeds, also the baselines and most ablations.

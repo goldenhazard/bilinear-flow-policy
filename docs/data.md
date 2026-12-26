@@ -8,14 +8,13 @@ All files are NumPy arrays or safetensors, so they cannot contain code.
 | `demos_<camera>.npy` | the images of one camera (all rows, 224, 224, 3), `uint8`; read from disk while training |
 | `demos_image.npz`, `demos_image_<camera>.npy` | on `push_cube_d0`, `pick_cube` and `stack_cube`: the states that belong to the images, from another recording or rounded (`push_cube_d0`). `stack_cube` has 199 demonstrations here. Policies from images use it instead of `demos.npz` |
 | `demos_ood*.npz` | 8 demonstrations of the expert for goals outside the training range, for `bfp-diagnose` only |
-| `conditions*.npz` | the start and the goal of every test episode, for example `ood/3/goal`. `goal_obs` (ManiSkill) is the end of a motion plan for this episode, the goal of CTA. `matched_goal_frame` (MuJoCo) is the last frame of a demonstration with the goal of this episode, the goal of CTA from images. `goal_frame` is not used |
+| `conditions*.npz` | the start and the goal of every test episode, for example `ood/3/goal`. `goal_obs` (ManiSkill) is the end of a motion plan for this episode, the goal of CTA. `matched_goal_frame` (MuJoCo) is the last frame of a demonstration with the goal of this episode, the goal of CTA from images. |
 | `features/` | features of the images, written by the first training that needs them |
 | `phases_sarm.npz`, `phases_car.npz` | estimated phases, from `bfp-phases` |
 | `sarm.safetensors` | the weights of the phase estimator |
 | `goal_images.npz`, `goal_r3m.npz`, `goal_dino.npz` | images of the goals, and their features from `domains/mujoco_based_sim/image_goals.py` |
 
-`bfp-download data <task>` gets all of these files but the images, `--images` also them. They are packed for the download,
-see `unpack` in `src/bfp/download.py`.
+`bfp-download data <task>` gets all of these files but the images, `--images` also them.
 
 The demonstrations are one after the other. If a demonstration has one more observation than actions, the last one is the
 observation after its last action.

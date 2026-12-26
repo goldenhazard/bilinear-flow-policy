@@ -246,7 +246,7 @@ def extrapolation_table(results, paper):
             show(f"{method}, by the held-out flow error", method, ranks_by_quintile([tuple(zip(*x)) for x in groups]))
     if steps:
         show("bfp, by the residual's coverage", "coverage", np.median(steps, axis=0))
-    return "\n".join([*lines, "The paper's values belong to other checkpoints, see docs/reproduce.md."])
+    return "\n".join([*lines, "The paper's values belong to other checkpoints."])
 
 
 def ranks_by_quintile(groups):

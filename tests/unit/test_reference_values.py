@@ -1,8 +1,7 @@
 """Outputs, losses and gradients of every policy, and the choices of every anchor policy, for fixed weights and inputs.
 
-The numbers were recorded when the code gave the same results as the code behind the paper, to the last bit. (Training
-with phase noise is the exception: it has the same distribution, but other random numbers after the first step.) If one
-of them changes, the algorithm changed. After a change on purpose, print the new ones with
+The numbers were recorded when the code gave the same results as the code behind the paper. If one of them changes, the
+algorithm changed. After a change on purpose, print the new ones with
     PYTHONPATH=.:src .venvs/mujoco_based_sim/bin/python tests/unit/test_reference_values.py
 """
 import numpy as np

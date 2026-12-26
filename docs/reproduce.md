@@ -23,9 +23,8 @@ the `bfp-train` commands. Results are kept beside the checkpoints, so a second c
 | Figure 20 | `bfp-reproduce dataset_size` |
 | Table 2, Figure 4b | the robot, whose code and data will follow later |
 
-The numbers of tables and figures are those of the revised paper, which is newer than version 2 on arXiv. The main results
-(Tables 5 and 6) are the same as here. Rows of the ablations can come from other runs than the paper's and differ by some
-points.
+The main results (Tables 5 and 6) are the same as in the paper. Rows of the ablations can come from other runs than the
+paper's and differ by some points.
 
 `bfp-reproduce` without an experiment lists them with their number of runs. Some of them do not have all rows of the paper;
 their titles say what is missing.
