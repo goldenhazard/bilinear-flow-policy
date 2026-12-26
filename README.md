@@ -181,15 +181,11 @@ A new task needs a class for its simulator, demonstrations, and a config. A new 
 
 ## 🔬 6. Reproduce the paper
 
-At a time when language models can write code, text and even convincing results, we think that scientific honesty matters more
-than anything else. So we try our best to make every number of the paper something that you can check, not something that you
-have to believe:
+We think that scientific honesty matters more than anything else. So we try our best to make every number of the paper something that you can reproduce:
 
 - **Every run of these experiments is listed** with its settings, seed and stored result in [reproduce/runs/](reproduce/runs/).
 - **The policies are released** with all their seeds, also the baselines and most ablations.
 - **One command tests them again** and prints the stored result next to the new one.
-- **We did this ourselves**, with code, data and policies downloaded from here into a new installation on our computer. All 168
-  success rates of the main comparison (Tables 5 and 6) came out as in the paper, rounded to whole percent.
 
 ```bash
 bfp-reproduce                                              # lists the experiments with their tables and figures
